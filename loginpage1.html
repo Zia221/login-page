@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form with Hover Effect</title>
+    
+<link rel="icon" href="pic/password.png" type="image/gif.png">
+    <style>
+        /* General styling */
+        body {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: url(../images/login-back.png);
+            background-size: cover;
+        }
+        .center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+        form {
+            width: 400px;
+            height: 450px;
+            box-sizing: border-box;
+            border-radius: 5mm;
+            padding: 40px 30px;
+            backdrop-filter: blur(5px) saturate(160%);
+            -webkit-backdrop-filter: blur(5px) saturate(160%);
+            background: #000; /* Solid black */
+            border: 0.5mm solid rgba(0, 0, 0, 0.65);
+        }
+        .title {
+            width: 100%;
+            font-family: Poppins, sans-serif;
+            font-size: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+            color: white;
+        }
+        .inputs {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        /* Input field styles */
+        .inputf, .input {
+            width: 100%;
+            position: relative;
+            margin: 15px 0;
+        }
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            height: 45px;
+            box-sizing: border-box;
+            border: none;
+            border-radius: 6mm;
+            border-bottom: 0.55mm solid white;
+            padding-right: 40px;
+            transition: background-color 0.3s ease;
+            background-color: rgb(0, 240, 72); /* Initial color */
+        }
+        /* Hover effect for input fields */
+        input[type="text"]:hover,
+        input[type="password"]:hover {
+            background-color: yellow; /* Color on hover */
+        }
+        /* Links section */
+        .links {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 50px;
+            color: rgb(248, 11, 11);
+        }
+        /* Button styles */
+        .btn {
+            width: 100%;
+            height: 40px;
+            border-radius: 6mm;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgb(72, 255, 0); /* Initial color */
+            cursor: pointer;
+            transition: background-color 0.3s ease; /* Smooth transition */
+            border: none;
+        }
+        /* Hover effect for button */
+        .btn:hover {
+            background-color: #0011ff; /* Color on hover */
+        }
+        .text {
+            width: 100%;
+            font-family: Poppins, sans-serif;
+            font-size: 13px;
+            text-align: center;
+            color: rgb(240, 240, 240);
+        }
+        #error-message {
+            color: red;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="center">
+        <form id="loginForm">
+            <div class="title">Login</div>
+            <div class="inputs">
+                <div class="input">
+                    <input type="text" id="username" placeholder="Username" />
+                </div>
+                <div class="inputf">
+                    <input type="password" id="password" placeholder="Password" />
+                </div>
+            </div>
+            
+            <div class="links">
+                <a href="#">Forgot Password</a>
+                <label for="remember">
+                    <input type="checkbox" id="remember" />
+                    Remember Me
+                </label>
+            </div>
+            <button type="button" class="btn" onclick="validateLogin()">Login</button>
+            <div class="text">
+                New user? Create an account <a href="#">Register</a>
+                <div id="error-message"></div>
+            </div>
+        </form>
+    </div>
+    <script>
+        const correctUsername = 'anaszia';
+        const correctPassword = '3321';
+
+        function validateLogin() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('error-message');
+
+            const message = /^[A-Za-z]+$/.test(username) 
+                ? (username === correctUsername && password === correctPassword ? 'Login successful!' : 'Incorrect username or password')
+                : 'Username must be alphabetic';
+            errorMessage.textContent = message;
+            errorMessage.style.color = message === 'Login successful!' ? 'green' : 'red';
+        }
+    </script>
+    
+</body>
+</html>
